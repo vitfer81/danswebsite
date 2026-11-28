@@ -639,14 +639,34 @@
         ['Shark Dash', 30, '800'],
         [touchFirst ? (isOpen ? 'Tap anywhere to swim up' : 'Tap to play full screen') : 'Tap, click or press Space to swim', 16, '600', '#cfeaff'],
         ['Dodge the hooks and the coral', 16, '600', '#cfeaff']
-      ]);
+      ].concat(isOpen ? [['Press and hold anywhere to exit', 14, '600', '#9fc7e6']] : []));
     } else if (state === 'paused') {
-      panel([['Paused', 28, '800'], ['Tap to keep swimming', 16, '600', '#cfeaff']]);
+      panel([['Paused', 28, '800'], ['Tap to keep swimming', 16, '600', '#cfeaff']].concat(isOpen ? [['Press and hold anywhere to exit', 14, '600', '#9fc7e6']] : []));
     } else if (state === 'over') {
       var lines = [['You swam ' + meters() + ' m', 28, '800']];
       if (newBest) lines.push(['New best!', 18, '800', '#fde68a']);
       lines.push([time - overAt > 0.6 ? 'Tap to try again' : ' ', 16, '600', '#cfeaff']);
+      if (isOpen) lines.push(['Press and hold anywhere to exit', 14, '600', '#9fc7e6']);
       panel(lines);
+    }
+
+    // Hold-to-exit progress ring under the finger (appears after a short moment, so taps don't flash it)
+    if (hold && isOpen) {
+      var p = (performance.now() - hold.t) / HOLD_MS;
+      if (p > 0.2) {
+        var k = Math.min(1, (p - 0.2) / 0.8);
+        ctx.lineCap = 'round';
+        ctx.lineWidth = 6;
+        ctx.strokeStyle = 'rgba(255, 255, 255, 0.25)';
+        ctx.beginPath();
+        ctx.arc(hold.lx, hold.ly, 36, 0, Math.PI * 2);
+        ctx.stroke();
+        ctx.strokeStyle = '#ffffff';
+        ctx.beginPath();
+        ctx.arc(hold.lx, hold.ly, 36, -Math.PI / 2, -Math.PI / 2 + k * Math.PI * 2);
+        ctx.stroke();
+        text('Exiting…', hold.lx, hold.ly - 56, 15, '700', 'center');
+      }
     }
   }
 
@@ -687,10 +707,36 @@
       e.preventDefault();
       focusCanvas();
       press();
+      if (isOpen) startHold(e);
       return;
     }
     tapStart = { id: e.pointerId, x: e.clientX, y: e.clientY, t: performance.now() };
   });
+  // Full screen: press and hold anywhere (without moving) to exit the game.
+  var HOLD_MS = 900;
+  var hold = null;
+  function startHold(e) {
+    var rect = canvas.getBoundingClientRect();
+    hold = {
+      id: e.pointerId, x: e.clientX, y: e.clientY, t: performance.now(),
+      lx: (e.clientX - rect.left) / rect.width * W,
+      ly: (e.clientY - rect.top) / rect.height * H
+    };
+    clearTimeout(hold.timer);
+    hold.timer = setTimeout(function () {
+      if (hold && isOpen) { hold = null; closeGame(false); }
+    }, HOLD_MS);
+  }
+  function endHold(e) {
+    if (hold && (!e || e.pointerId === hold.id)) { clearTimeout(hold.timer); hold = null; }
+  }
+  canvas.addEventListener('pointermove', function (e) {
+    if (hold && e.pointerId === hold.id && (Math.abs(e.clientX - hold.x) > 14 || Math.abs(e.clientY - hold.y) > 14)) endHold(e);
+  });
+  canvas.addEventListener('pointerup', endHold);
+  canvas.addEventListener('pointercancel', endHold);
+  canvas.addEventListener('contextmenu', function (e) { if (isOpen) e.preventDefault(); });
+
   canvas.addEventListener('pointerup', function (e) {
     if (!tapStart || e.pointerId !== tapStart.id) return;
     var moved = Math.abs(e.clientX - tapStart.x) > 10 || Math.abs(e.clientY - tapStart.y) > 10;

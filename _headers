@@ -1,0 +1,6 @@
+# Cloudflare Pages: always check for a newer version of the page itself,
+# so phones pick up updates instead of showing an old copy.
+/
+  Cache-Control: no-cache
+/index.html
+  Cache-Control: no-cache
