@@ -1,0 +1,276 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Built by Asking — Dan's Website</title>
+  <meta name="description" content="A website built entirely by describing it in plain English to Claude Code — with live demos and the story of a real project.">
+  <meta name="theme-color" content="#0b0b14">
+  <meta property="og:title" content="Built by Asking">
+  <meta property="og:description" content="This website was built by describing it in plain English. Try the live demos.">
+  <meta property="og:type" content="website">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0' stop-color='%238b5cf6'/%3E%3Cstop offset='1' stop-color='%2322d3ee'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='64' height='64' rx='16' fill='url(%23g)'/%3E%3Ctext x='50%25' y='56%25' dominant-baseline='middle' text-anchor='middle' font-family='Arial' font-weight='800' font-size='34' fill='white'%3ED%3C/text%3E%3C/svg%3E">
+  <script>
+    (function () {
+      try {
+        var t = localStorage.getItem('theme');
+        document.documentElement.setAttribute('data-theme', t === 'light' ? 'light' : 'dark');
+      } catch (e) { document.documentElement.setAttribute('data-theme', 'dark'); }
+    })();
+  </script>
+  <link rel="stylesheet" href="./styles.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <header class="site-header">
+    <nav class="nav container" aria-label="Primary">
+      <a class="brand" href="#top" aria-label="Dan's Website home">
+        <span class="brand-mark" aria-hidden="true">D</span>
+        <span>Dan's Website</span>
+      </a>
+      <ul class="nav-links">
+        <li><a href="#demos">Demos</a></li>
+        <li><a href="#story">The Story</a></li>
+        <li><a href="#more">What Else</a></li>
+      </ul>
+      <button class="theme-toggle" id="themeToggle" type="button" aria-label="Switch to light mode">
+        <svg class="icon-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.5"/><path d="M12 1.5v3M12 19.5v3M4.2 4.2l2.1 2.1M17.7 17.7l2.1 2.1M1.5 12h3M19.5 12h3M4.2 19.8l2.1-2.1M17.7 6.3l2.1-2.1"/></svg>
+        <svg class="icon-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>
+      </button>
+    </nav>
+  </header>
+
+  <main id="main">
+    <!-- Hero -->
+    <section class="hero" id="top" aria-labelledby="hero-title">
+      <div class="hero-glow" aria-hidden="true"></div>
+      <div class="container hero-grid">
+        <div class="hero-copy">
+          <p class="pill"><span class="dot" aria-hidden="true"></span> Made with Claude Code</p>
+          <h1 id="hero-title">This website was built by <span class="gradient-text">describing it.</span></h1>
+          <p class="lead">No templates, no drag-and-drop. Every page, button and demo here was written by an AI from plain-English requests — then tested, published to GitHub and deployed to the web.</p>
+          <div class="hero-cta">
+            <a class="btn btn-primary" href="#demos">Try the live demos</a>
+            <a class="btn btn-ghost" href="#story">See how this site was made</a>
+          </div>
+        </div>
+
+        <div class="terminal" role="img" aria-label="A terminal showing plain-English requests being typed and completed">
+          <div class="terminal-bar" aria-hidden="true">
+            <span></span><span></span><span></span>
+            <p>claude</p>
+          </div>
+          <div class="terminal-body" aria-hidden="true">
+            <p class="t-line"><span class="t-prompt">&gt;</span> <span id="typed"></span><span class="caret"></span></p>
+            <p class="t-status" id="typedStatus"></p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- How it works -->
+    <section class="section" aria-labelledby="how-title">
+      <div class="container">
+        <header class="section-head">
+          <p class="eyebrow">How it works</p>
+          <h2 id="how-title">From a sentence to a live website</h2>
+        </header>
+        <ol class="steps">
+          <li class="step">
+            <span class="step-num">1</span>
+            <h3>Describe it</h3>
+            <p>“Build me a website for my business with a contact form.” Plain English, no code.</p>
+          </li>
+          <li class="step">
+            <span class="step-num">2</span>
+            <h3>It writes &amp; checks the code</h3>
+            <p>Claude Code writes the HTML, CSS and JavaScript, opens it in a real browser, and fixes what looks wrong.</p>
+          </li>
+          <li class="step">
+            <span class="step-num">3</span>
+            <h3>It ships it</h3>
+            <p>Changes go to GitHub as reviewable pull requests, and the site redeploys to its domain automatically.</p>
+          </li>
+        </ol>
+      </div>
+    </section>
+
+    <!-- Demos -->
+    <section class="section section-alt" id="demos" aria-labelledby="demos-title">
+      <div class="container">
+        <header class="section-head">
+          <p class="eyebrow">Try it yourself</p>
+          <h2 id="demos-title">Three working demos, each from a single request</h2>
+          <p class="section-sub">Everything below runs right in your browser — no plugins, no libraries.</p>
+        </header>
+
+        <div class="demos">
+          <!-- Palette generator -->
+          <article class="demo demo-wide" aria-labelledby="palette-title">
+            <div class="demo-head">
+              <div>
+                <h3 id="palette-title">Color palette generator</h3>
+                <p class="ask">Asked for: <q>Make a tool that generates color palettes I can lock and copy.</q></p>
+              </div>
+              <div class="demo-actions">
+                <label class="select-label">
+                  <span class="sr-only">Palette style</span>
+                  <select id="paletteMode">
+                    <option value="analogous">Analogous</option>
+                    <option value="complementary">Complementary</option>
+                    <option value="triadic">Triadic</option>
+                    <option value="mono">Monochrome</option>
+                  </select>
+                </label>
+                <button class="btn btn-primary btn-sm" id="paletteBtn" type="button">Generate</button>
+              </div>
+            </div>
+            <ul class="palette" id="palette" aria-label="Generated palette"></ul>
+            <p class="demo-hint">Tap or click a color to copy its code · Lock colors you like<span class="kbd-hint"> · Press <kbd>Space</kbd> to generate</span></p>
+          </article>
+
+          <!-- Reaction test -->
+          <article class="demo" aria-labelledby="react-title">
+            <div class="demo-head">
+              <div>
+                <h3 id="react-title">Reaction-time test</h3>
+                <p class="ask">Asked for: <q>Build a quick game that tests how fast I react.</q></p>
+              </div>
+            </div>
+            <button class="react-pad" id="reactPad" type="button" data-state="idle">
+              <span class="react-big" id="reactBig">Click to start</span>
+              <span class="react-small" id="reactSmall">Wait for green, then click as fast as you can.</span>
+            </button>
+            <div class="react-stats">
+              <p>Last <strong id="reactLast">—</strong></p>
+              <p>Best <strong id="reactBest">—</strong></p>
+              <p>Tries <strong id="reactTries">0</strong></p>
+            </div>
+          </article>
+
+          <!-- Loan calculator -->
+          <article class="demo" aria-labelledby="loan-title">
+            <div class="demo-head">
+              <div>
+                <h3 id="loan-title">Loan calculator</h3>
+                <p class="ask">Asked for: <q>A loan calculator that shows how much goes to interest.</q></p>
+              </div>
+            </div>
+            <form class="loan" id="loanForm" novalidate>
+              <label>Loan amount
+                <span class="input-prefix"><span aria-hidden="true">$</span><input id="loanAmount" type="number" inputmode="decimal" min="1000" max="10000000" step="1000" value="300000"></span>
+              </label>
+              <label>Interest rate
+                <span class="input-suffix"><input id="loanRate" type="number" inputmode="decimal" min="0" max="30" step="0.05" value="6.5"><span aria-hidden="true">%</span></span>
+              </label>
+              <label>Term
+                <span class="input-suffix"><input id="loanYears" type="number" inputmode="numeric" min="1" max="40" step="1" value="30"><span aria-hidden="true">yrs</span></span>
+              </label>
+            </form>
+            <div class="loan-result">
+              <svg class="donut" viewBox="0 0 120 120" role="img" aria-labelledby="donutLabel">
+                <title id="donutLabel">Share of total cost that is principal versus interest</title>
+                <circle class="donut-track" cx="60" cy="60" r="48"/>
+                <circle class="donut-principal" id="donutPrincipal" cx="60" cy="60" r="48"/>
+              </svg>
+              <div class="loan-figures" aria-live="polite">
+                <p class="loan-monthly"><span id="loanMonthly">$0</span><small>per month</small></p>
+                <p><i class="key key-principal" aria-hidden="true"></i>Principal <strong id="loanPrincipal">$0</strong></p>
+                <p><i class="key key-interest" aria-hidden="true"></i>Interest <strong id="loanInterest">$0</strong></p>
+                <p class="loan-total">Total paid <strong id="loanTotal">$0</strong></p>
+              </div>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Story -->
+    <section class="section" id="story" aria-labelledby="story-title">
+      <div class="container narrow">
+        <header class="section-head">
+          <p class="eyebrow">The story</p>
+          <h2 id="story-title">How this site went from idea to the internet</h2>
+          <p class="section-sub">This is a first website, made without writing a line of code. Here’s every step, request by request.</p>
+        </header>
+
+        <ol class="timeline">
+          <li>
+            <h3>“Help me buy a domain name.”</h3>
+            <p>Step-by-step guidance on choosing a good name and buying it — which is how this site got danswebsite.com.</p>
+          </li>
+          <li>
+            <h3>“Build a site that shows what you can do. You decide the content.”</h3>
+            <p>It planned the whole site — the sections, the look, and three original interactive demos — then wrote every line of HTML, CSS and JavaScript.</p>
+          </li>
+          <li>
+            <h3>It checked its own work</h3>
+            <p>It opened the site in a real browser, clicked through every demo, took screenshots on desktop and phone sizes, and fixed anything that looked off.</p>
+          </li>
+          <li>
+            <h3>“Publish it.”</h3>
+            <p>The code went to GitHub as a pull request with a plain-English description of every change, then was merged.</p>
+          </li>
+          <li>
+            <h3>It went live</h3>
+            <p>Cloudflare Pages picked up the change and put the site on the web at its own domain, with HTTPS — and every future change goes live the same way.</p>
+          </li>
+        </ol>
+      </div>
+    </section>
+
+    <!-- What else -->
+    <section class="section section-alt" id="more" aria-labelledby="more-title">
+      <div class="container">
+        <header class="section-head">
+          <p class="eyebrow">Beyond websites</p>
+          <h2 id="more-title">What else Claude Code can do</h2>
+        </header>
+        <div class="cards">
+          <article class="card">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 9l-4 3 4 3M16 9l4 3-4 3M14 5l-4 14"/></svg>
+            <h3>Write software</h3>
+            <p>Websites, apps, scripts and tools in most programming languages — from one file to large projects.</p>
+          </article>
+          <article class="card">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 8v5M12 16h.01"/><circle cx="12" cy="12" r="9"/></svg>
+            <h3>Find &amp; fix bugs</h3>
+            <p>Reads error messages, tracks down the cause in the code, fixes it and checks the fix actually works.</p>
+          </article>
+          <article class="card">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16v11H8l-4 4z"/><path d="M8 9h8M8 12h5"/></svg>
+            <h3>Explain code</h3>
+            <p>Walks through unfamiliar code in plain English, so you understand what it does and why.</p>
+          </article>
+          <article class="card">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 11l3 3 8-8"/><path d="M20 12v7a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h9"/></svg>
+            <h3>Test its own work</h3>
+            <p>Runs code, writes automated tests and takes browser screenshots to confirm things look and behave right.</p>
+          </article>
+          <article class="card">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="6" cy="6" r="2.5"/><circle cx="6" cy="18" r="2.5"/><circle cx="18" cy="8" r="2.5"/><path d="M6 8.5v7M18 10.5c0 4-6 3-11 5.5"/></svg>
+            <h3>Manage GitHub</h3>
+            <p>Branches, commits, pull requests and merges — with clear descriptions of every change.</p>
+          </article>
+          <article class="card">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l2.5 5.5L20 11l-5.5 2.5L12 19l-2.5-5.5L4 11l5.5-2.5z"/></svg>
+            <h3>Guide you through it</h3>
+            <p>Explains each step — domains, hosting, email — so you stay in control of every decision.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <p>&copy; <span id="year">2026</span> Dan's Website · Built with Claude Code</p>
+      <a href="#top">Back to top ↑</a>
+    </div>
+  </footer>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <script src="./script.js" defer></script>
+</body>
+</html>
