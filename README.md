@@ -1,7 +1,8 @@
 # danswebsite.com
 
 A showcase site built entirely with Claude Code from plain-English requests: an animated
-hero, three interactive demos (color palette generator, reaction-time test, loan calculator)
+hero, four interactive demos (Shark Dash game, color palette generator, reaction-time test,
+loan calculator)
 and the story of how the site was made.
 
 Plain HTML, CSS and vanilla JavaScript: no build step and no dependencies.
@@ -10,7 +11,8 @@ Plain HTML, CSS and vanilla JavaScript: no build step and no dependencies.
 |---|---|
 | `index.html` | Page content |
 | `styles.css` | Styles, dark/light themes, responsive layout |
-| `script.js` | Theme toggle, typing animation and the three demos |
+| `script.js` | Theme toggle, typing animation, palette, reaction and loan demos |
+| `shark.js` | Shark Dash, the underwater side-scrolling game (canvas) |
 
 ## Cloudflare Pages settings
 

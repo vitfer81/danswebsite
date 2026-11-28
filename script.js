@@ -50,7 +50,8 @@
     ['Add a color palette generator I can play with.', '✓ Demo added · tested in a real browser'],
     ['Make a quick game that tests reaction time.', '✓ Game added · best score saved between visits'],
     ['Add a loan calculator with a chart.', '✓ Calculator added · chart updates as you type'],
-    ['Publish it to danswebsite.com.', '✓ Pull request merged · live on the web']
+    ['Publish it to danswebsite.com.', '✓ Pull request merged · live on the web'],
+    ['Add a game: a shark dodging hooks and coral.', '✓ Shark Dash added · scored by distance']
   ];
   var typedEl = document.getElementById('typed');
   var statusEl = document.getElementById('typedStatus');
@@ -199,7 +200,7 @@
   document.addEventListener('keydown', function (e) {
     if (e.code !== 'Space' && e.key !== ' ') return;
     var t = e.target;
-    if (t.closest && t.closest('input, textarea, select, button, a, [contenteditable]')) return;
+    if (t.closest && t.closest('input, textarea, select, button, a, [contenteditable], .game')) return;
     var rect = document.getElementById('demos').getBoundingClientRect();
     if (rect.top > window.innerHeight || rect.bottom < 0) return; // only when demos are on screen
     e.preventDefault();

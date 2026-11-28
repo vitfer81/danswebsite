@@ -101,11 +101,26 @@
       <div class="container">
         <header class="section-head">
           <p class="eyebrow">Try it yourself</p>
-          <h2 id="demos-title">Three working demos, each from a single request</h2>
+          <h2 id="demos-title">Four working demos, each from a single request</h2>
           <p class="section-sub">Everything below runs right in your browser — no plugins, no libraries.</p>
         </header>
 
         <div class="demos">
+          <!-- Shark game -->
+          <article class="demo demo-wide" aria-labelledby="shark-title">
+            <div class="demo-head">
+              <div>
+                <h3 id="shark-title">Shark Dash</h3>
+                <p class="ask">Asked for: <q>A side-scrolling game where a shark dodges fishing hooks from above and coral from below. Score it by distance, and make it feel underwater.</q></p>
+              </div>
+            </div>
+            <div class="game">
+              <canvas id="sharkGame" tabindex="0" role="img" aria-label="Shark Dash game. Press Space, Enter or the up arrow, or tap, to swim upward and dodge fishing hooks and coral. Your score is the distance you swim."></canvas>
+            </div>
+            <p class="demo-hint">Tap or click the game to swim up<span class="kbd-hint"> · or press <kbd>Space</kbd></span> · Swim as far as you can</p>
+            <p class="sr-only" id="sharkLive" aria-live="polite"></p>
+          </article>
+
           <!-- Palette generator -->
           <article class="demo demo-wide" aria-labelledby="palette-title">
             <div class="demo-head">
@@ -216,6 +231,10 @@
             <h3>It went live</h3>
             <p>Cloudflare Pages picked up the change and put the site on the web at its own domain, with HTTPS — and every future change goes live the same way.</p>
           </li>
+          <li>
+            <h3>“Add a game: a shark dodging hooks and coral.”</h3>
+            <p>One request became Shark Dash — the underwater scene, the shark, the obstacles, scoring and difficulty, all drawn in code with no images — tested in the browser and live minutes after merging.</p>
+          </li>
         </ol>
       </div>
     </section>
@@ -272,5 +291,6 @@
 
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
   <script src="./script.js" defer></script>
+  <script src="./shark.js" defer></script>
 </body>
 </html>
