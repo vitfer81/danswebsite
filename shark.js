@@ -70,10 +70,16 @@
     var dpr = Math.min(window.devicePixelRatio || 1, 2);
     canvas.width = Math.round(rect.width * dpr);
     canvas.height = Math.round(rect.height * dpr);
+    // The game world is at least 480 units tall and 420 wide. A tall phone screen gets more
+    // water above and below rather than a squashed, narrow game.
+    var unit = Math.min(rect.height / 480, rect.width / 420);
+    var oldW = W, oldH = H;
+    H = rect.height / unit;
+    W = rect.width / unit;
+    PLAY_H = H - SAND;
     scale = canvas.height / H;
-    var oldW = W;
-    W = canvas.width / scale;
-    if (!weeds.length || Math.abs(oldW - W) > 40) buildScenery();
+    if (shark && shark.y > PLAY_H - 12) shark.y = PLAY_H - 12;
+    if (!weeds.length || Math.abs(oldW - W) > 40 || Math.abs(oldH - H) > 40) buildScenery();
     draw();
   }
 
@@ -149,7 +155,7 @@
   /* ---------- Scroll lock: the page stays put while a game is running ---------- */
   var locked = false;
   function syncScrollLock() {
-    var lock = state === 'playing';
+    var lock = state === 'playing' || isOpen;
     if (lock === locked) return;
     locked = lock;
     document.documentElement.classList.toggle('game-active', lock);
@@ -161,6 +167,51 @@
   canvas.addEventListener('wheel', function (e) {
     if (locked) e.preventDefault();
   }, { passive: false });
+
+  /* ---------- Full-screen mode for phones and tablets ---------- */
+  var gameBox = canvas.parentNode;
+  var closeBtn = document.getElementById('sharkClose');
+  var placeholder = document.createComment('shark-game');
+  var isOpen = false;
+  var touchFirst = !!(window.matchMedia && window.matchMedia('(pointer: coarse)').matches);
+
+  function openGame() {
+    if (isOpen) return;
+    isOpen = true;
+    gameBox.parentNode.insertBefore(placeholder, gameBox);
+    document.body.appendChild(gameBox);
+    gameBox.classList.add('is-open');
+    document.documentElement.classList.add('game-open');
+    try { history.pushState({ sharkGame: true }, ''); } catch (e) { /* ignore */ }
+    if (state !== 'playing') { reset(); state = 'ready'; }
+    visible = true;
+    syncScrollLock();
+    resize();
+    start();
+    focusCanvas();
+  }
+
+  function closeGame(fromHistory) {
+    if (!isOpen) return;
+    isOpen = false;
+    gameBox.classList.remove('is-open');
+    document.documentElement.classList.remove('game-open');
+    placeholder.parentNode.insertBefore(gameBox, placeholder);
+    placeholder.parentNode.removeChild(placeholder);
+    if (state !== 'over') { reset(); state = 'ready'; }
+    syncScrollLock();
+    resize();
+    if (!fromHistory && history.state && history.state.sharkGame) {
+      try { history.back(); } catch (e) { /* ignore */ }
+    }
+  }
+
+  closeBtn.addEventListener('click', function () { closeGame(false); });
+  // The phone's Back button/gesture closes the game instead of leaving the page
+  window.addEventListener('popstate', function () { closeGame(true); });
+  document.addEventListener('keydown', function (e) {
+    if (e.key === 'Escape' && isOpen) closeGame(false);
+  });
 
   function press() {
     if (state === 'ready') { state = 'playing'; swim(); }
@@ -580,12 +631,13 @@
 
     // HUD
     if (state !== 'ready') text(meters() + ' m', 18, 30, 26, '800', 'left');
-    text('Best ' + best + ' m', W - 18, 30, 16, '700', 'right', 'rgba(220, 240, 255, 0.85)');
+    if (isOpen) text('Best ' + best + ' m', 18, state === 'ready' ? 30 : 60, 15, '700', 'left', 'rgba(220, 240, 255, 0.85)');
+    else text('Best ' + best + ' m', W - 18, 30, 16, '700', 'right', 'rgba(220, 240, 255, 0.85)');
 
     if (state === 'ready') {
       panel([
         ['Shark Dash', 30, '800'],
-        ['Tap, click or press Space to swim', 16, '600', '#cfeaff'],
+        [touchFirst ? (isOpen ? 'Tap anywhere to swim up' : 'Tap to play full screen') : 'Tap, click or press Space to swim', 16, '600', '#cfeaff'],
         ['Dodge the hooks and the coral', 16, '600', '#cfeaff']
       ]);
     } else if (state === 'paused') {
@@ -631,7 +683,7 @@
   }
   canvas.addEventListener('pointerdown', function (e) {
     if (e.button !== undefined && e.button !== 0) return;
-    if (e.pointerType === 'mouse' || state === 'playing') {
+    if (e.pointerType === 'mouse' || state === 'playing' || isOpen) {
       e.preventDefault();
       focusCanvas();
       press();
@@ -645,8 +697,9 @@
     var quick = performance.now() - tapStart.t < 600;
     tapStart = null;
     if (!moved && quick) {
-      focusCanvas();
-      press();
+      // On touch screens, a tap on the in-page game opens it full screen
+      if (e.pointerType === 'touch' || touchFirst) openGame();
+      else { focusCanvas(); press(); }
     }
   });
   canvas.addEventListener('pointercancel', function () { tapStart = null; });
@@ -671,6 +724,7 @@
   }
 
   window.addEventListener('resize', resize);
+  if (window.visualViewport) window.visualViewport.addEventListener('resize', function () { if (isOpen) resize(); });
   reset();
   resize();
   start();
