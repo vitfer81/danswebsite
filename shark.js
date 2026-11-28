@@ -146,11 +146,28 @@
     }
   }
 
+  /* ---------- Scroll lock: the page stays put while a game is running ---------- */
+  var locked = false;
+  function syncScrollLock() {
+    var lock = state === 'playing';
+    if (lock === locked) return;
+    locked = lock;
+    document.documentElement.classList.toggle('game-active', lock);
+  }
+  // Block touch scrolling anywhere on the page, and wheel scrolling over the game, mid-game.
+  document.addEventListener('touchmove', function (e) {
+    if (locked && e.cancelable) e.preventDefault();
+  }, { passive: false });
+  canvas.addEventListener('wheel', function (e) {
+    if (locked) e.preventDefault();
+  }, { passive: false });
+
   function press() {
     if (state === 'ready') { state = 'playing'; swim(); }
     else if (state === 'playing') { swim(); }
     else if (state === 'paused') { state = 'playing'; swim(); }
     else if (state === 'over' && time - overAt > 0.6) { reset(); state = 'playing'; swim(); }
+    syncScrollLock();
     start();
   }
 
@@ -166,6 +183,7 @@
       try { localStorage.setItem('sharkBest', String(best)); } catch (e) { /* storage off */ }
     }
     if (live) live.textContent = 'Game over. You swam ' + m + ' meters. Best: ' + best + ' meters.';
+    syncScrollLock();
   }
 
   /* ---------- Update ---------- */
@@ -600,6 +618,7 @@
   function stop() {
     running = false;
     if (state === 'playing') { state = 'paused'; draw(); }
+    syncScrollLock();
   }
 
   /* ---------- Input ---------- */

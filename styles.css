@@ -268,6 +268,10 @@ select { padding: .5rem .7rem; }
 @media (max-width: 560px) {
   .game canvas { aspect-ratio: 4 / 5; }
 }
+/* While a game is running: no touch panning on the game, no pull-to-refresh or bounce */
+html.game-active { overscroll-behavior: none; }
+html.game-active body { overscroll-behavior: none; }
+html.game-active .game canvas { touch-action: none; }
 
 /* Palette */
 .palette { display: grid; grid-template-columns: repeat(5, 1fr); gap: .5rem; }
