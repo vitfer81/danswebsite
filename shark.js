@@ -622,12 +622,34 @@
   }
 
   /* ---------- Input ---------- */
+  // Mouse clicks, and touches during a game, act instantly.
+  // On touch screens a game only starts (or restarts) on a real tap — a short touch that
+  // doesn't move — so swiping over the game to scroll the page never starts a game.
+  var tapStart = null;
+  function focusCanvas() {
+    try { canvas.focus({ preventScroll: true }); } catch (err) { canvas.focus(); }
+  }
   canvas.addEventListener('pointerdown', function (e) {
     if (e.button !== undefined && e.button !== 0) return;
-    e.preventDefault();
-    try { canvas.focus({ preventScroll: true }); } catch (err) { canvas.focus(); }
-    press();
+    if (e.pointerType === 'mouse' || state === 'playing') {
+      e.preventDefault();
+      focusCanvas();
+      press();
+      return;
+    }
+    tapStart = { id: e.pointerId, x: e.clientX, y: e.clientY, t: performance.now() };
   });
+  canvas.addEventListener('pointerup', function (e) {
+    if (!tapStart || e.pointerId !== tapStart.id) return;
+    var moved = Math.abs(e.clientX - tapStart.x) > 10 || Math.abs(e.clientY - tapStart.y) > 10;
+    var quick = performance.now() - tapStart.t < 600;
+    tapStart = null;
+    if (!moved && quick) {
+      focusCanvas();
+      press();
+    }
+  });
+  canvas.addEventListener('pointercancel', function () { tapStart = null; });
   canvas.addEventListener('keydown', function (e) {
     if (e.code === 'Space' || e.key === ' ' || e.key === 'ArrowUp' || e.key === 'Enter' || e.key === 'w' || e.key === 'W') {
       e.preventDefault();
