@@ -266,8 +266,50 @@ select { padding: .5rem .7rem; }
   user-select: none;
 }
 @media (max-width: 560px) {
-  .game canvas { aspect-ratio: 4 / 5; }
+  .game canvas { aspect-ratio: 16 / 10; }
 }
+.game { position: relative; }
+.game-close { display: none; }
+.hint-touch { display: none; }
+@media (hover: none) and (pointer: coarse) {
+  .hint-desktop { display: none; }
+  .hint-touch { display: inline; }
+}
+
+/* Full-screen game (phones and tablets) */
+.game.is-open {
+  position: fixed;
+  inset: 0;
+  z-index: 1000;
+  background: #062a45;
+  padding: env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left);
+}
+.game.is-open canvas {
+  width: 100%;
+  height: 100%;
+  aspect-ratio: auto;
+  border-radius: 0;
+  touch-action: none;
+}
+.game.is-open .game-close {
+  display: grid;
+  place-items: center;
+  position: absolute;
+  top: calc(env(safe-area-inset-top) + 12px);
+  right: calc(env(safe-area-inset-right) + 12px);
+  z-index: 1;
+  width: 44px;
+  height: 44px;
+  padding: 0;
+  font: 400 1.9rem/1 system-ui, sans-serif;
+  color: #fff;
+  background: rgba(3, 22, 40, 0.72);
+  border: 1px solid rgba(160, 220, 255, 0.35);
+  border-radius: 50%;
+  cursor: pointer;
+}
+html.game-open,
+html.game-open body { overflow: hidden; overscroll-behavior: none; }
 /* While a game is running: no touch panning on the game, no pull-to-refresh or bounce */
 html.game-active { overscroll-behavior: none; }
 html.game-active body { overscroll-behavior: none; }
