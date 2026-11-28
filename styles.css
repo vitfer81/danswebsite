@@ -253,6 +253,22 @@ select,
 }
 select { padding: .5rem .7rem; }
 
+/* Shark game */
+.game canvas {
+  display: block;
+  width: 100%;
+  aspect-ratio: 16 / 8;
+  border-radius: 12px;
+  background: #0a4569;
+  cursor: pointer;
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
+  user-select: none;
+}
+@media (max-width: 560px) {
+  .game canvas { aspect-ratio: 4 / 5; }
+}
+
 /* Palette */
 .palette { display: grid; grid-template-columns: repeat(5, 1fr); gap: .5rem; }
 .swatch {
