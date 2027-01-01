@@ -25,3 +25,7 @@ Plain HTML, CSS and vanilla JavaScript: no build step and no dependencies.
 
 When you change `styles.css`, `script.js` or `shark.js`, bump the `?v=` number on its link in
 `index.html` (e.g. `?v=6` to `?v=7`) so phones download the new version instead of a cached one.
+
+## Media
+
+The hero video, the Shark Dash ocean backdrop and the gallery pictures in `media/` were generated with an AI media tool (Everygen) and compressed for the web: WebP images at 480 and 960 px, and muted H.264 loops under 600 KB. If you replace one, give the file a new name. `/media/*` is cached for a week.
