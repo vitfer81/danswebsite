@@ -18,7 +18,7 @@
       } catch (e) { document.documentElement.setAttribute('data-theme', 'dark'); }
     })();
   </script>
-  <link rel="stylesheet" href="./styles.css?v=6">
+  <link rel="stylesheet" href="./styles.css?v=7">
 </head>
 <body>
   <a class="skip-link" href="#main">Skip to content</a>
@@ -31,6 +31,7 @@
       </a>
       <ul class="nav-links">
         <li><a href="#demos">Demos</a></li>
+        <li><a href="#gallery">AI Art</a></li>
         <li><a href="#story">The Story</a></li>
         <li><a href="#more">What Else</a></li>
       </ul>
@@ -44,6 +45,9 @@
   <main id="main">
     <!-- Hero -->
     <section class="hero" id="top" aria-labelledby="hero-title">
+      <div class="hero-media" aria-hidden="true">
+        <video id="heroVideo" muted loop playsinline preload="none"></video>
+      </div>
       <div class="hero-glow" aria-hidden="true"></div>
       <div class="container hero-grid">
         <div class="hero-copy">
@@ -91,6 +95,10 @@
             <span class="step-num">3</span>
             <h3>It ships it</h3>
             <p>Changes go to GitHub as reviewable pull requests, and the site redeploys to its domain automatically.</p>
+          </li>
+          <li>
+            <h3>“Make the site way more impressive.”</h3>
+            <p>It wrote descriptions for a looping video background, a painted ocean for the game and six gallery pictures, generated them with an AI media tool, reviewed every one, shrank them to load fast on phones and added them here.</p>
           </li>
         </ol>
       </div>
@@ -202,6 +210,43 @@
       </div>
     </section>
 
+    <!-- AI art -->
+    <section class="section" id="gallery" aria-labelledby="gallery-title">
+      <div class="container">
+        <header class="section-head">
+          <p class="eyebrow">Pictures and video, too</p>
+          <h2 id="gallery-title">Every image here came from <span class="gradient-text">one sentence</span></h2>
+          <p class="section-sub">Claude Code can also create art. It wrote a one-line description for each picture, had an image generator paint it, checked the results and put them on the page. The moving background at the top and the ocean in Shark Dash were made the same way.</p>
+        </header>
+        <div class="gallery">
+          <figure class="shot">
+            <img src="media/shark-480.webp" srcset="media/shark-480.webp 480w, media/shark-960.webp 960w" sizes="(min-width: 860px) 360px, (min-width: 560px) 45vw, 90vw" width="480" height="480" loading="lazy" decoding="async" alt="A great white shark gliding through sunlit blue water">
+            <figcaption>“A great white shark gliding toward the camera through crystal-clear water, sunlight from above.”</figcaption>
+          </figure>
+          <figure class="shot">
+            <img src="media/miniature-town-480.webp" srcset="media/miniature-town-480.webp 480w, media/miniature-town-960.webp 960w" sizes="(min-width: 860px) 360px, (min-width: 560px) 45vw, 90vw" width="480" height="480" loading="lazy" decoding="async" alt="A tiny handmade seaside town built on a laptop keyboard">
+            <figcaption>“A miniature seaside town built on top of a laptop keyboard, tilt-shift, golden hour.”</figcaption>
+          </figure>
+          <figure class="shot">
+            <img src="media/neon-diner-480.webp" srcset="media/neon-diner-480.webp 480w, media/neon-diner-960.webp 960w" sizes="(min-width: 860px) 360px, (min-width: 560px) 45vw, 90vw" width="480" height="480" loading="lazy" decoding="async" alt="A retro neon diner at night in the rain">
+            <figcaption>“A retro-futuristic neon diner at night in the rain, violet and cyan reflections.”</figcaption>
+          </figure>
+          <figure class="shot">
+            <img src="media/coral-sneaker-480.webp" srcset="media/coral-sneaker-480.webp 480w, media/coral-sneaker-960.webp 960w" sizes="(min-width: 860px) 360px, (min-width: 560px) 45vw, 90vw" width="480" height="480" loading="lazy" decoding="async" alt="A glowing sneaker made of glass and coral">
+            <figcaption>“A futuristic sneaker made of translucent glass and living coral, studio product shot.”</figcaption>
+          </figure>
+          <figure class="shot">
+            <img src="media/watercolor-lake-480.webp" srcset="media/watercolor-lake-480.webp 480w, media/watercolor-lake-960.webp 960w" sizes="(min-width: 860px) 360px, (min-width: 560px) 45vw, 90vw" width="480" height="480" loading="lazy" decoding="async" alt="A watercolor painting of a mountain lake at dawn">
+            <figcaption>“A loose watercolor of a calm alpine lake at dawn, mountains mirrored in the water.”</figcaption>
+          </figure>
+          <figure class="shot">
+            <img src="media/mars-greenhouse-480.webp" srcset="media/mars-greenhouse-480.webp 480w, media/mars-greenhouse-960.webp 960w" sizes="(min-width: 860px) 360px, (min-width: 560px) 45vw, 90vw" width="480" height="480" loading="lazy" decoding="async" alt="An astronaut tending a greenhouse on Mars">
+            <figcaption>“An astronaut tending a glowing greenhouse dome on Mars, two moons outside.”</figcaption>
+          </figure>
+        </div>
+      </div>
+    </section>
+
     <!-- Story -->
     <section class="section" id="story" aria-labelledby="story-title">
       <div class="container narrow">
@@ -234,7 +279,7 @@
           </li>
           <li>
             <h3>“Add a game: a shark dodging hooks and coral.”</h3>
-            <p>One request became Shark Dash — the underwater scene, the shark, the obstacles, scoring and difficulty, all drawn in code with no images — tested in the browser and live minutes after merging.</p>
+            <p>One request became Shark Dash — the underwater scene, the shark, the obstacles, scoring and difficulty, all drawn in code — tested in the browser and live minutes after merging.</p>
           </li>
         </ol>
       </div>
@@ -291,7 +336,7 @@
   </footer>
 
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
-  <script src="./script.js?v=6" defer></script>
-  <script src="./shark.js?v=6" defer></script>
+  <script src="./script.js?v=7" defer></script>
+  <script src="./shark.js?v=7" defer></script>
 </body>
 </html>

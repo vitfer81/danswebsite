@@ -159,6 +159,37 @@ svg { display: block; }
   pointer-events: none;
 }
 [data-theme="light"] .hero-glow { opacity: .45; }
+
+/* AI-generated looping video behind the hero */
+.hero-media {
+  position: absolute; inset: 0;
+  background: #07070f url("media/hero-wide.webp") center / cover no-repeat;
+  pointer-events: none;
+}
+.hero-media video {
+  width: 100%; height: 100%;
+  object-fit: cover;
+  opacity: 0;
+  transition: opacity 1.2s ease;
+}
+.hero-media video.playing { opacity: 1; }
+.hero-media::after {
+  content: "";
+  position: absolute; inset: 0;
+  background:
+    linear-gradient(90deg, rgba(11, 11, 20, .88) 0%, rgba(11, 11, 20, .55) 55%, rgba(11, 11, 20, .25) 100%),
+    linear-gradient(180deg, transparent 70%, var(--bg) 100%);
+}
+@media (max-aspect-ratio: 1/1) {
+  .hero-media { background-image: url("media/hero-tall.webp"); }
+  .hero-media::after {
+    background:
+      linear-gradient(180deg, rgba(11, 11, 20, .78) 0%, rgba(11, 11, 20, .6) 60%, var(--bg) 100%);
+  }
+}
+[data-theme="light"] .hero-media { opacity: .22; }
+[data-theme="light"] .hero-media::after { background: linear-gradient(180deg, transparent 60%, var(--bg) 100%); }
+.hero .container { position: relative; }
 .hero-grid { position: relative; display: grid; gap: 2.5rem; align-items: center; }
 .pill {
   display: inline-flex; align-items: center; gap: .5rem;
@@ -454,6 +485,36 @@ html.game-active .game canvas { touch-action: none; }
 .card h3 { font-size: 1.15rem; }
 .card p { margin: 0; color: var(--text-muted); }
 
+/* ---------- AI gallery ---------- */
+.gallery { display: grid; gap: 1.25rem; grid-template-columns: 1fr; }
+.shot {
+  position: relative;
+  margin: 0;
+  overflow: hidden;
+  border-radius: var(--radius);
+  border: 1px solid var(--border);
+  background: var(--surface);
+  aspect-ratio: 1;
+}
+.shot img {
+  display: block;
+  width: 100%; height: 100%;
+  object-fit: cover;
+  transition: transform .6s ease;
+}
+.shot figcaption {
+  position: absolute; inset: auto 0 0 0;
+  padding: 2.5rem 1rem .9rem;
+  font-size: .88rem; line-height: 1.45;
+  color: #f4f4ff;
+  background: linear-gradient(180deg, transparent, rgba(5, 5, 14, .85));
+}
+@media (hover: hover) {
+  .shot figcaption { opacity: 0; transform: translateY(8px); transition: opacity .3s, transform .3s; }
+  .shot:hover figcaption, .shot:focus-within figcaption { opacity: 1; transform: none; }
+  .shot:hover img { transform: scale(1.05); }
+}
+
 /* ---------- Footer ---------- */
 .site-footer { padding: 2rem 0; border-top: 1px solid var(--border); font-size: .9rem; color: var(--text-muted); }
 .footer-inner { display: flex; flex-wrap: wrap; justify-content: space-between; gap: .75rem; }
@@ -495,6 +556,7 @@ html.game-active .game canvas { touch-action: none; }
 @media (min-width: 560px) {
   .hero-cta { flex-direction: row; flex-wrap: wrap; }
   .cards { grid-template-columns: repeat(2, 1fr); }
+  .gallery { grid-template-columns: repeat(2, 1fr); }
 }
 
 @media (min-width: 860px) {
@@ -508,6 +570,7 @@ html.game-active .game canvas { touch-action: none; }
   .demo-wide { grid-column: 1 / -1; }
   .swatch { min-height: 190px; }
   .cards { grid-template-columns: repeat(3, 1fr); }
+  .gallery { grid-template-columns: repeat(3, 1fr); }
 }
 
 /* Touch screens have no Space bar */

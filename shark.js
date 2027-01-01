@@ -28,7 +28,12 @@
   var shark, obstacles, distance, speed, untilNext, overAt = 0, newBest = false, shake = 0;
   var time = 0, last = 0, running = false, visible = false;
   var bubbles = [], fish = [], weeds = [], puffs = [];
-  var rockOffset = 0, sandOffset = 0;
+  var rockOffset = 0, sandOffset = 0, seaOffset = 0;
+
+  // Painted backdrop (AI-generated). The game falls back to drawn water until it loads.
+  var sea = new Image(), seaReady = false;
+  sea.onload = function () { seaReady = true; if (!running) draw(); };
+  sea.src = 'media/shark-sea.webp';
   var CORAL_COLORS = ['#ff7f6b', '#f472b6', '#fb923c', '#c084fc', '#f87171'];
 
   var best = 0;
@@ -273,6 +278,7 @@
 
     // Scenery
     rockOffset += scroll * 0.2 * dt;
+    seaOffset += scroll * 0.12 * dt;
     sandOffset += scroll * dt;
     bubbles.forEach(function (b) {
       b.y -= b.v * dt;
@@ -307,7 +313,35 @@
     ctx.closePath();
   }
 
+  // Tile the backdrop, mirroring every other copy so the seams never show
+  function drawSea() {
+    var ih = PLAY_H + 20, iw = ih * sea.width / sea.height;
+    var x = -(seaOffset % (iw * 2));
+    for (var k = 0; x < W; k++, x += iw) {
+      if (k % 2) {
+        ctx.save();
+        ctx.translate(x + iw, 0);
+        ctx.scale(-1, 1);
+        ctx.drawImage(sea, 0, 0, iw, ih);
+        ctx.restore();
+      } else {
+        ctx.drawImage(sea, x, 0, iw, ih);
+      }
+    }
+    ctx.fillStyle = '#0b3558';
+    ctx.fillRect(0, ih - 1, W, H - ih + 1);
+  }
+
   function drawWater() {
+    if (seaReady) {
+      drawSea();
+    } else {
+      drawPlainWater();
+    }
+    drawLife();
+  }
+
+  function drawPlainWater() {
     var g = ctx.createLinearGradient(0, 0, 0, H);
     g.addColorStop(0, '#0f6a8b');
     g.addColorStop(0.5, '#0a4569');
@@ -343,7 +377,9 @@
     ctx.lineTo(W + 20, PLAY_H);
     ctx.closePath();
     ctx.fill();
+  }
 
+  function drawLife() {
     // Background fish
     fish.forEach(function (f) {
       ctx.save();
